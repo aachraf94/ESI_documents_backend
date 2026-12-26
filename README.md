@@ -1,5 +1,10 @@
 # ESI Document Backend
 
+![Django 5](https://img.shields.io/badge/Django%205-092E20?logo=django&logoColor=white)
+![Django REST Framework](https://img.shields.io/badge/Django%20REST%20Framework-ff1709)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A modern document management system for ESI (École Nationale Supérieure d'Informatique) built with Django REST Framework. This system manages administrative documents, employee data, attestations, mission orders, and provides a comprehensive dashboard for analytics.
 
 ## Features
@@ -63,8 +68,8 @@ A modern document management system for ESI (École Nationale Supérieure d'Info
 1. **Clone the repository**
 
    ```
-   git clone <repository-url>
-   cd ESI_document_backend
+   git clone https://github.com/aachraf94/ESI_documents_backend.git
+   cd ESI_documents_backend
    ```
 
 2. **Create a virtual environment**
@@ -139,7 +144,7 @@ The API is organized into several main sections:
 ## Project Structure
 
 ```
-ESI_document_backend/
+ESI_documents_backend/
 ├── ESI_document_project/     # Project settings
 ├── apps/                     # Application modules
 │   ├── accounts/             # User authentication and management
@@ -187,7 +192,7 @@ python manage.py test
 4. Use the following settings:
    - Build Command: `./build.sh`
    - Start Command: `gunicorn ESI_document_project.wsgi:application`
-5. Add the environment variables from your `.env` file
+5. Add the environment variables from your `.env` file, with `ADMIN_EMAIL` and `ADMIN_PASSWORD` to create the first administrator
 6. Deploy the application
 
 ### Manual Deployment
@@ -209,4 +214,8 @@ gunicorn ESI_document_project.wsgi:application --bind 0.0.0.0:8000
 
 ## Credits
 
-Developed for ESI (École Nationale Supérieure d'Informatique)
+Developed for ESI (École Nationale Supérieure d'Informatique), by [Achraf Abdelkebir](https://github.com/aachraf94).
+
+## License
+
+[MIT](LICENSE). To report a vulnerability, see [SECURITY.md](SECURITY.md).

@@ -62,28 +62,32 @@ if [ $migration_attempts -ge $max_attempts ]; then
     handle_error "Failed to apply migrations after $max_attempts attempts"
 fi
 
-# Create superuser if it doesn't exist
-log "Setting up superuser..."
-python manage.py shell << END
+# Create the superuser only when its credentials are provided by the environment
+if [ -n "$ADMIN_EMAIL" ] && [ -n "$ADMIN_PASSWORD" ]; then
+    log "Setting up superuser..."
+    python manage.py shell << 'END'
+import os
 from django.contrib.auth import get_user_model
+
 User = get_user_model()
+email = os.environ["ADMIN_EMAIL"]
 try:
-    if not User.objects.filter(email='admin@example.com').exists():
-        # Create superuser without username parameter
-        User.objects.create_superuser(
-            email='admin@example.com', 
-            first_name='Admin', 
-            last_name='User', 
-            password='adminpassword'
-        )
-        print("✅ Superuser created successfully")
+    if User.objects.filter(email=email).exists():
+        print("Superuser already exists")
     else:
-        print("ℹ️ Superuser already exists")
+        User.objects.create_superuser(
+            email=email,
+            first_name=os.environ.get("ADMIN_FIRST_NAME", "Admin"),
+            last_name=os.environ.get("ADMIN_LAST_NAME", "User"),
+            password=os.environ["ADMIN_PASSWORD"],
+        )
+        print("Superuser created successfully")
 except Exception as e:
-    print(f"⚠️ Note: Could not create superuser: {str(e)}")
-    # Continue even if superuser creation fails
-    pass
+    print(f"Note: could not create superuser: {e}")
 END
+else
+    log "ADMIN_EMAIL or ADMIN_PASSWORD not set: superuser creation skipped"
+fi
 
 # Verify the application is ready to start
 log "Running application checks..."
